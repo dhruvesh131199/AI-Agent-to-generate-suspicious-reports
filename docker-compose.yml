@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+
+  mcp_server:
+    build: .
+    ports:
+      - "8001:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:5173"       # host:container — changed from 80 to 5173
+    volumes:
+      - ./frontend:/app   # mounts your local frontend/ into the container
+      - /app/node_modules # this line is important — keeps container's node_modules intact
+    depends_on:
+      - mcp_server
+    environment:
+      - VITE_API_BASE=http://localhost:8001  # points frontend to your backend
+
+  db:
+    image: postgres:15
+    env_file:
+      - .env
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

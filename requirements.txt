@@ -1,0 +1,8 @@
+faker
+flask
+psycopg2
+modelcontextprotocol
+flask-cors
+psycopg2-binary
+groq
+openpyxl
