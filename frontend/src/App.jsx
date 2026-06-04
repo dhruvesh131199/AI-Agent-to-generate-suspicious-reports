@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from "react";
 const API_BASE = import.meta.env.VITE_API_BASE ?? "http://localhost:8000";
 
 const EXAMPLES = [
-  "Customers with transactions 5 times or more of their monthly income in the last month",
+  "Customers with transactions 10 times or more of their monthly income in the last month",
   "Customers with a number of transactions in a month 10 times their average number of transactions",
   "Accounts dormant for 6 months that suddenly have high activity",
 ];

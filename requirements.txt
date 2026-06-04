@@ -1,8 +1,7 @@
 faker
 flask
-psycopg2
+psycopg2-binary
 modelcontextprotocol
 flask-cors
-psycopg2-binary
 groq
 openpyxl

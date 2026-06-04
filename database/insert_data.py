@@ -3,7 +3,7 @@ import json
 import os
 
 DB_NAME = os.getenv("PGDATABASE", "accounts")
-DB_USER = os.getenv("PGUSER", "postgres")
+DB_USER = os.getenv("PGUSER", "dhruvesh")
 DB_PASS = os.getenv("PGPASSWORD", "password")
 DB_HOST = os.getenv("PGHOST", "localhost")
 DB_PORT = os.getenv("PGPORT", "5432")
