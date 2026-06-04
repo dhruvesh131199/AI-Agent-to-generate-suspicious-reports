@@ -3,9 +3,8 @@ import { useState, useRef, useEffect } from "react";
 const API_BASE = import.meta.env.VITE_API_BASE ?? "http://localhost:8000";
 
 const EXAMPLES = [
-  "Customers with transactions 10 times or more of their monthly income in the last month",
-  "Customers with a number of transactions in a month 10 times their average number of transactions",
-  "Accounts dormant for 6 months that suddenly have high activity",
+  "Users whose total transaction amount in the last 30 days is at least 5 times their monthly income",
+  "First name and SSN of users with income over $500,000",
 ];
 
 function Spinner() {
