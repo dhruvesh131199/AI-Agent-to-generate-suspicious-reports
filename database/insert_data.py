@@ -1,12 +1,7 @@
-import psycopg2
 import json
 import os
 
-DB_NAME = os.getenv("PGDATABASE", "accounts")
-DB_USER = os.getenv("PGUSER", "dhruvesh")
-DB_PASS = os.getenv("PGPASSWORD", "password")
-DB_HOST = os.getenv("PGHOST", "localhost")
-DB_PORT = os.getenv("PGPORT", "5432")
+from db_connection import get_db_connection
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '../data_generation')
 
@@ -16,7 +11,7 @@ def load_json(filename):
         return json.load(f)
 
 def insert_data():
-    conn = psycopg2.connect(dbname=DB_NAME, user=DB_USER, password=DB_PASS, host=DB_HOST, port=DB_PORT)
+    conn = get_db_connection()
     cur = conn.cursor()
 
     users = load_json('users.json')

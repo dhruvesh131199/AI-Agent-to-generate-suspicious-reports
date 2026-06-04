@@ -1,6 +1,5 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import psycopg2
 import psycopg2.extras
 import openpyxl
 import os
@@ -8,6 +7,12 @@ import base64
 import json
 from groq import Groq
 from schema_context import build_schema_context
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from database.db_connection import get_db_connection
 from datetime import datetime, date
 from decimal import Decimal
 
@@ -120,18 +125,6 @@ Follow these steps exactly every time:
 CRITICAL: Only use tables and columns that exist in the schema above.
 CRITICAL: Never write SQL as plain text. Always call present_query.
 CRITICAL: Never call run_query before the user approves."""
-
-
-# ── DB connection ─────────────────────────────────────────────────────────────
-
-def get_db_connection():
-    return psycopg2.connect(
-        dbname=os.getenv("PGDATABASE", "accounts"),
-        user=os.getenv("PGUSER", "postgres"),
-        password=os.getenv("PGPASSWORD", "password"),
-        host=os.getenv("PGHOST", "localhost"),
-        port=os.getenv("PGPORT", "5432"),
-    )
 
 
 # ── Tool implementations ──────────────────────────────────────────────────────
@@ -428,6 +421,11 @@ def run_agent_step(messages: list, approved_sql: str = None) -> dict:
 
 # ── Flask endpoints ───────────────────────────────────────────────────────────
 
+@app.route("/")
+def health():
+    return jsonify({"status": "ok"})
+
+
 @app.route("/api/agent/start", methods=["POST"])
 def agent_start():
     body = request.get_json(silent=True) or {}
@@ -472,4 +470,6 @@ def run_query_legacy():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000, debug=True)
+    port = int(os.getenv("PORT", "8000"))
+    debug = os.getenv("FLASK_DEBUG", "false").lower() in ("1", "true", "yes")
+    app.run(host="0.0.0.0", port=port, debug=debug)

@@ -5,3 +5,4 @@ modelcontextprotocol
 flask-cors
 groq
 openpyxl
+gunicorn
