@@ -28,7 +28,7 @@ app = Flask(__name__)
 CORS(app)
 
 # OpenRouter is OpenAI-compatible. Override model via OPENROUTER_MODEL if needed.
-OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openai/gpt-5.6-sol")
 _llm_client = None
 
 

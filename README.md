@@ -57,8 +57,8 @@ PGPORT=5432
 
 # LLM Provider (OpenRouter)
 OPENROUTER_API_KEY=sk-or-v1-...
-# Optional model override (default: openai/gpt-4o-mini)
-# OPENROUTER_MODEL=openai/gpt-4o-mini
+# Optional model override (default: openai/gpt-5.6-sol)
+# OPENROUTER_MODEL=openai/gpt-5.6-sol
 ```
 
 ## Suspicious Report Generation
