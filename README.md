@@ -55,8 +55,10 @@ PGPASSWORD=password
 PGHOST=localhost
 PGPORT=5432
 
-# LLM Provider
-GROQ_API_KEY=gsk_...
+# LLM Provider (OpenRouter)
+OPENROUTER_API_KEY=sk-or-v1-...
+# Optional model override (default: openai/gpt-4o-mini)
+# OPENROUTER_MODEL=openai/gpt-4o-mini
 ```
 
 ## Suspicious Report Generation

@@ -3,6 +3,6 @@ flask
 psycopg2-binary
 modelcontextprotocol
 flask-cors
-groq
+openai
 openpyxl
 gunicorn

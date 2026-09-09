@@ -5,7 +5,7 @@ import openpyxl
 import os
 import base64
 import json
-from groq import Groq
+from openai import OpenAI
 from schema_context import build_schema_context
 
 import sys
@@ -27,7 +27,29 @@ def json_serial(obj):
 app = Flask(__name__)
 CORS(app)
 
-groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+# OpenRouter is OpenAI-compatible. Override model via OPENROUTER_MODEL if needed.
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+_llm_client = None
+
+
+def get_llm_client() -> OpenAI:
+    global _llm_client
+    if _llm_client is None:
+        api_key = os.getenv("OPENROUTER_API_KEY")
+        if not api_key:
+            raise RuntimeError("OPENROUTER_API_KEY is not set")
+        _llm_client = OpenAI(
+            api_key=api_key,
+            base_url="https://openrouter.ai/api/v1",
+            default_headers={
+                "HTTP-Referer": os.getenv(
+                    "OPENROUTER_HTTP_REFERER",
+                    "https://ai-agent-to-generate-suspicious-reports.onrender.com",
+                ),
+                "X-Title": os.getenv("OPENROUTER_APP_TITLE", "Suspicious Reports Agent"),
+            },
+        )
+    return _llm_client
 
 # ── Tool definitions ──────────────────────────────────────────────────────────
 
@@ -305,8 +327,8 @@ def run_agent_step(messages: list, approved_sql: str = None) -> dict:
         else:
             forced_choice = "auto"
 
-        response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+        response = get_llm_client().chat.completions.create(
+            model=OPENROUTER_MODEL,
             messages=full_messages,
             tools=TOOLS,
             tool_choice=forced_choice,
@@ -433,7 +455,10 @@ def agent_start():
     if not scenario:
         return jsonify({"error": "Missing 'scenario'"}), 400
     messages = [{"role": "user", "content": scenario}]
-    result = run_agent_step(messages)
+    try:
+        result = run_agent_step(messages)
+    except Exception as e:
+        return jsonify({"type": "error", "message": str(e)}), 500
     return jsonify(result)
 
 
@@ -444,7 +469,10 @@ def agent_approve():
     sql = body.get("sql", "").strip()
     if not sql:
         return jsonify({"error": "Missing 'sql'"}), 400
-    result = run_agent_step(messages, approved_sql=sql)
+    try:
+        result = run_agent_step(messages, approved_sql=sql)
+    except Exception as e:
+        return jsonify({"type": "error", "message": str(e)}), 500
     return jsonify(result)
 
 
